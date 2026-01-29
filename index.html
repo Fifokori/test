@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulačka materiálov</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Web verzia pre PC</p>
+          <h1>Kalkulačka spotreby materiálov</h1>
+          <p>
+            Rýchlo si vypočítaj potrebné množstvo materiálu podľa rozmerov,
+            hrúbky a balenia. Zadaj hodnoty, uprav koeficient odpadu a získaj
+            prehľadné výsledky pripravené na objednávku.
+          </p>
+        </div>
+        <div class="summary-card">
+          <h2>Aktuálny výpočet</h2>
+          <dl>
+            <div>
+              <dt>Celková plocha</dt>
+              <dd id="total-area">0 m²</dd>
+            </div>
+            <div>
+              <dt>Potrebné množstvo</dt>
+              <dd id="total-material">0 m²</dd>
+            </div>
+            <div>
+              <dt>Počet balení</dt>
+              <dd id="total-packs">0</dd>
+            </div>
+          </dl>
+          <button class="primary" id="copy-summary" type="button">
+            Skopírovať výsledok
+          </button>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+        </div>
+      </header>
+
+      <section class="calculator" aria-label="Kalkulačka">
+        <div class="card">
+          <h2>Rozmery priestoru</h2>
+          <div class="grid">
+            <label>
+              Dĺžka (m)
+              <input type="number" id="length" min="0" step="0.01" value="5" />
+            </label>
+            <label>
+              Šírka (m)
+              <input type="number" id="width" min="0" step="0.01" value="4" />
+            </label>
+            <label>
+              Výška (m)
+              <input type="number" id="height" min="0" step="0.01" value="2.8" />
+            </label>
+            <label>
+              Počet otvorov (dvere/okná)
+              <input type="number" id="openings" min="0" step="1" value="2" />
+            </label>
+          </div>
+          <p class="helper">* Otvory znižujú plochu o 1,6 m² na kus.</p>
+        </div>
+
+        <div class="card">
+          <h2>Materiál a balenie</h2>
+          <div class="grid">
+            <label>
+              Hrúbka vrstvy (mm)
+              <input type="number" id="thickness" min="1" step="1" value="6" />
+            </label>
+            <label>
+              Spotreba na mm (kg/m²)
+              <input type="number" id="consumption" min="0" step="0.1" value="1.4" />
+            </label>
+            <label>
+              Výťažnosť balenia (kg)
+              <input type="number" id="packWeight" min="1" step="1" value="25" />
+            </label>
+            <label>
+              Krycia schopnosť balenia (m²)
+              <input type="number" id="packCoverage" min="1" step="0.1" value="18" />
+            </label>
+            <label>
+              Názov materiálu
+              <input type="text" id="materialName" value="Stierka Premium" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Koeficient odpadu</h2>
+          <div class="slider">
+            <input type="range" id="waste" min="0" max="20" step="1" value="8" />
+            <div>
+              <span>0%</span>
+              <span id="waste-value">8%</span>
+              <span>20%</span>
+            </div>
+          </div>
+          <p class="helper">Pripočítaj rezervu materiálu pre straty pri práci.</p>
+        </div>
+
+        <div class="card">
+          <h2>Cenník a rozpočet</h2>
+          <div class="grid">
+            <label>
+              Cena za balenie (€)
+              <input type="number" id="packPrice" min="0" step="0.1" value="18.9" />
+            </label>
+            <label>
+              Práca na m² (€)
+              <input type="number" id="laborRate" min="0" step="0.1" value="6.5" />
+            </label>
+            <label>
+              Zľava (%)
+              <input type="number" id="discount" min="0" max="30" step="1" value="5" />
+            </label>
+          </div>
+          <p class="helper">Rozpočet sa počíta z počtu balení a práce na m².</p>
+        </div>
+      </section>
+
+      <section class="results" aria-label="Podrobné výsledky">
+        <div class="result-card">
+          <h3>Steny + strop</h3>
+          <p id="wall-area">0 m²</p>
+          <span>Plocha po odrátaní otvorov</span>
+        </div>
+        <div class="result-card">
+          <h3>Spotreba materiálu</h3>
+          <p id="material-kg">0 kg</p>
+          <span>Na zadanú hrúbku</span>
+        </div>
+        <div class="result-card">
+          <h3>Počet balení</h3>
+          <p id="pack-count">0 ks</p>
+          <span>Zaokrúhlené nahor</span>
+        </div>
+      </section>
+
+      <section class="results cost" aria-label="Rozpočet">
+        <div class="result-card">
+          <h3>Materiál</h3>
+          <p id="material-cost">0 €</p>
+          <span id="material-name">Materiál</span>
+        </div>
+        <div class="result-card">
+          <h3>Práca</h3>
+          <p id="labor-cost">0 €</p>
+          <span>Podľa celkovej plochy</span>
+        </div>
+        <div class="result-card">
+          <h3>Celkom po zľave</h3>
+          <p id="total-cost">0 €</p>
+          <span id="discount-label">Zľava 0%</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
